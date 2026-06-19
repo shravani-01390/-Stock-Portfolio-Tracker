@@ -1,0 +1,33 @@
+# Hardcoded stock prices
+stock_prices = {
+    "AAPL": 180,
+    "TSLA": 250,
+    "GOOGL": 140,
+    "MSFT": 330,
+    "AMZN": 170
+}
+
+total_investment = 0
+
+# Number of stocks to enter
+n = int(input("How many stocks do you want to add? "))
+
+for i in range(n):
+    stock = input("Enter stock name (AAPL, TSLA, GOOGL, MSFT, AMZN): ").upper()
+    quantity = int(input("Enter quantity: "))
+
+    if stock in stock_prices:
+        value = stock_prices[stock] * quantity
+        total_investment += value
+        print(f"Value of {stock}: ${value}")
+    else:
+        print("Stock not found!")
+
+print("\nTotal Investment Value: $", total_investment)
+
+# Optional: Save result to a text file
+file = open("portfolio.txt", "w")
+file.write("Total Investment Value: $" + str(total_investment))
+file.close()
+
+print("Result saved to portfolio.txt")
